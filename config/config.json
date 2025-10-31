@@ -1,0 +1,49 @@
+{
+  "retry": {
+    "enabled": true,
+    "maxRetries": 1,
+    "onlyFailures": true
+  },
+  "browsers": {
+    "chrome": {
+      "headless": false,
+      "slowMo": 0,
+      "screenshot": "on",
+      "video": "retain-on-failure"
+    },
+    "chromium": {
+      "headless": false,
+      "slowMo": 0,
+      "screenshot": "on",
+      "video": "retain-on-failure"
+    },
+    "chrome-headless": {
+      "headless": true,
+      "slowMo": 0,
+      "screenshot": "on",
+      "video": "retain-on-failure"
+    }
+  },
+  "environments": {
+    "qa": {
+      "baseUrl": "https://www.saucedemo.com",
+      "timeout": 30000,
+      "users": {
+        "standard": {
+          "username": "standard_user",
+          "password": "secret_sauce"
+        },
+        "locked": {
+          "username": "locked_out_user",
+          "password": "secret_sauce"
+        },
+        "problem": {
+          "username": "problem_user",
+          "password": "secret_sauce"
+        }
+      }
+    }
+  },
+  "defaultBrowser": "chromium",
+  "defaultEnvironment": "qa"
+}

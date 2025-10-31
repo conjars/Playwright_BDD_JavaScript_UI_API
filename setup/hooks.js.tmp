@@ -1,0 +1,103 @@
+/**
+ * Cucumber Hooks Configuration
+ * Handles test lifecycle events: setup, teardown, screenshots, and reporting
+ */
+
+const playwright = require('playwright');
+const { Before, After, BeforeAll, AfterAll, AfterStep } = require('@cucumber/cucumber');
+const fs = require('fs');
+const path = require('path');
+const config = require('../config/ConfigManager');
+
+// Utility function for taking screenshots
+async function takeScreenshot(page, name) {
+  try {
+    const screenshotsDir = path.join(process.cwd(), 'reports', 'screenshots');
+    if (!fs.existsSync(screenshotsDir)) {
+      fs.mkdirSync(screenshotsDir, { recursive: true });
+    }
+    const screenshotPath = path.join(screenshotsDir, `${name}.png`);
+    await page.screenshot({ path: screenshotPath, fullPage: true });
+    return screenshotPath;
+  } catch (error) {
+    console.error('Error taking screenshot:', error);
+    return null;
+  }
+}
+
+// Launch browser before all tests
+BeforeAll(async () => {
+  const browserConfig = config.getBrowserConfig();
+  console.log(`Launch Browser: ${browserConfig.name} (Headless: ${browserConfig.headless})`);
+  global.browser = await playwright[browserConfig.name].launch({
+    headless: browserConfig.headless,
+    slowMo: browserConfig.slowMo
+  });
+});
+
+// Close browser after all tests
+AfterAll(async () => {
+  console.log('Close Browser');
+  await global.browser.close();
+});
+
+// Create new context and page before each scenario
+Before(async () => {
+  console.log('Create new context and page');
+  global.context = await global.browser.newContext();
+  global.page = await global.context.newPage();
+});
+
+// Take screenshot after each step
+AfterStep(async function ({ pickleStep }) {
+  try {
+    const timestamp = new Date().toISOString().replace(/[^0-9]/g, '');
+    const stepName = pickleStep.text.replace(/[^a-zA-Z0-9]/g, '_').substring(0, 100);
+    const screenshotPath = await takeScreenshot(global.page, `${stepName}_${timestamp}`);
+
+    if (screenshotPath) {
+      const image = fs.readFileSync(screenshotPath);
+      await this.attach(image.toString('base64'), 'image/png');
+      await this.attach(
+        `Step: ${pickleStep.text}\nTimestamp: ${new Date().toLocaleString()}`,
+        'text/plain'
+      );
+    }
+  } catch (error) {
+    console.error('Error in AfterStep hook:', error);
+  }
+});
+
+// Clean up and handle failures after each scenario
+After(async function ({ pickle, result }) {
+  try {
+    if (result.status === 'FAILED') {
+      console.log(`Scenario failed: ${pickle.name}`);
+      const timestamp = new Date().toISOString().replace(/[^0-9]/g, '');
+      const screenshotPath = await takeScreenshot(
+        global.page,
+        `error_${pickle.name.replace(/[^a-zA-Z0-9]/g, '_')}_${timestamp}`
+      );
+
+      if (screenshotPath) {
+        // Attach error details and screenshot
+        await this.attach(JSON.stringify({
+          scenarioName: pickle.name,
+          error: result.message,
+          url: await global.page.url(),
+          timestamp: new Date().toISOString()
+        }, null, 2), 'application/json');
+
+        const errorImage = fs.readFileSync(screenshotPath);
+        await this.attach(errorImage.toString('base64'), 'image/png');
+      }
+    }
+  } catch (error) {
+    console.error('Error in After hook:', error);
+  } finally {
+    // Always close the context and page
+    console.log('Close context and page');
+    await global.page.close();
+    await global.context.close();
+  }
+});

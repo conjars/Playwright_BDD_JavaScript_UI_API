@@ -1,0 +1,7 @@
+.vscode
+.DS_Store
+node_modules/
+reports/*
+!reports/.gitkeep
+cucumber_report.json
+playwright-report

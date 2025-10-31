@@ -1,0 +1,35 @@
+{
+    "development": {
+        "oracle": {
+            "user": "dev_user",
+            "password": "dev_password",
+            "connectString": "localhost:1521/XEPDB1",
+            "poolMin": 1,
+            "poolMax": 5,
+            "poolIncrement": 1,
+            "poolTimeout": 4
+        }
+    },
+    "staging": {
+        "oracle": {
+            "user": "staging_user",
+            "password": "staging_password",
+            "connectString": "staging-db:1521/XEPDB1",
+            "poolMin": 2,
+            "poolMax": 10,
+            "poolIncrement": 2,
+            "poolTimeout": 4
+        }
+    },
+    "production": {
+        "oracle": {
+            "user": "prod_user",
+            "password": "prod_password",
+            "connectString": "prod-db:1521/PRODDB",
+            "poolMin": 5,
+            "poolMax": 20,
+            "poolIncrement": 5,
+            "poolTimeout": 4
+        }
+    }
+}

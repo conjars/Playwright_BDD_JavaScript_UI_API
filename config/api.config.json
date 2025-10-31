@@ -1,0 +1,57 @@
+{
+    "qa": {
+        "baseUrl": "https://reqres.in",
+        "version": "v1",
+        "timeout": 30000,
+        "headers": {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+        },
+        "endpoints": {
+            "users": "/api/users",
+            "auth": "/api/auth",
+            "login": "/api/login",
+            "products": "/api/products"
+        },
+        "auth": {
+            "type": "bearer",
+            "tokenUrl": "/api/auth/token"
+        }
+    },
+    "staging": {
+        "baseUrl": "http://api.staging.example.com",
+        "version": "v1",
+        "timeout": 30000,
+        "headers": {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+        },
+        "endpoints": {
+            "users": "/users",
+            "auth": "/auth",
+            "products": "/products"
+        },
+        "auth": {
+            "type": "bearer",
+            "tokenUrl": "/auth/token"
+        }
+    },
+    "production": {
+        "baseUrl": "http://api.example.com",
+        "version": "v1",
+        "timeout": 30000,
+        "headers": {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+        },
+        "endpoints": {
+            "users": "/users",
+            "auth": "/auth",
+            "products": "/products"
+        },
+        "auth": {
+            "type": "bearer",
+            "tokenUrl": "/auth/token"
+        }
+    }
+}

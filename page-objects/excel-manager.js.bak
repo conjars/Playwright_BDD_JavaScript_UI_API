@@ -1,0 +1,85 @@
+const { Page } = require('@playwright/test');
+
+class ExcelManager {
+    constructor() {
+        this.page = global.page;
+        this.downloadPath = './downloads';
+        this.excelFile = null;
+    }
+
+    async navigateToDataManagementPage() {
+        await this.page.goto('http://localhost:3000/data-management');
+        await this.page.waitForSelector('.data-management-container');
+    }
+
+    async clickButton(buttonText) {
+        await this.page.click(`button:has-text("${buttonText}")`);
+    }
+
+    async verifyFileDownloaded() {
+        // Implementation will depend on how your application handles downloads
+        // This is a placeholder
+        await this.page.waitForSelector('.download-success-message');
+    }
+
+    async modifyExcelData(dataTable) {
+        const modifications = dataTable.hashes();
+        // Implementation will depend on how you handle Excel files
+        // This is a placeholder
+        console.log('Modifying Excel data:', modifications);
+    }
+
+    async importExcelFile() {
+        // Implementation will depend on how your application handles file uploads
+        // This is a placeholder
+        await this.page.setInputFiles('input[type="file"]', this.excelFile);
+        await this.page.click('button:has-text("Import")');
+    }
+
+    async verifyUIValues() {
+        // Implementation will depend on your UI structure
+        // This is a placeholder
+        await this.page.waitForSelector('.data-table');
+        // Add verification logic here
+    }
+
+    async verifyDataConsistency() {
+        // Implementation will depend on your data structure
+        // This is a placeholder
+        await this.page.waitForSelector('.consistency-check-passed');
+    }
+
+    async prepareExcelWithModifiedColumns(dataTable) {
+        const columnMappings = dataTable.hashes();
+        // Implementation will depend on how you handle Excel files
+        // This is a placeholder
+        console.log('Preparing Excel with modified columns:', columnMappings);
+    }
+
+    async importExcelWithModifiedHeaders() {
+        // Similar to importExcelFile but with specific handling for modified headers
+        await this.importExcelFile();
+    }
+
+    async verifyColumnMapping() {
+        // Implementation will depend on your application's mapping visualization
+        // This is a placeholder
+        await this.page.waitForSelector('.column-mapping-success');
+    }
+
+    async verifyImportedData() {
+        // Implementation will depend on your data verification process
+        // This is a placeholder
+        await this.page.waitForSelector('.import-success-message');
+    }
+
+    async verifyMappingReport() {
+        // Implementation will depend on your reporting system
+        // This is a placeholder
+        await this.page.waitForSelector('.mapping-report');
+        const reportText = await this.page.textContent('.mapping-report');
+        // Add verification logic here
+    }
+}
+
+module.exports = { ExcelManager };
